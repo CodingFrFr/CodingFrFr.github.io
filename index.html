@@ -1,40 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <meta name="description" content="A calmer place to find thoughtful videos from independent creators.">
+  <title>Streamlet — a little more to watch</title>
   <link rel="stylesheet" href="index.css">
-  <title>Streamlet Dashboard</title>
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Streamlet home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>streamlet</span>
+    </a>
 
-  <header>
-    <h1><a href="#">Streamlet</a></h1>
-    <nav>
-      <button class="toggle" id="theme-toggle">Mist</button>
-      <a href="dashboard.html">My Dashboard</a>
-    </nav>
+    <label class="search-box">
+      <span class="sr-only">Search videos and creators</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input id="video-search" type="search" placeholder="Find something good…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+
+    <div class="topbar-actions">
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+      </button>
+      <button class="profile-button" type="button" aria-label="Your profile">J</button>
+    </div>
   </header>
 
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <p class="nav-label">YOUR SPACE</p>
+      <button class="nav-link active" type="button" data-view="discover">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path></svg>
+        Discover
+      </button>
+      <button class="nav-link" type="button" data-view="following">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87m-1-11.13a4 4 0 0 1 0 7.75"></path></svg>
+        Following
+      </button>
+      <button class="nav-link" type="button" data-view="saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"></path></svg>
+        Watch later
+        <span class="saved-count" id="saved-count" aria-label="0 saved videos">0</span>
+      </button>
 
-  <main>
-    <section class="hero">
-      <h2>No Ads. Fair Split.<br>Cancel anytime.</h2>
-      <p>A zero-ad video experience built directly for creators.</p>
-    </section>
+      <div class="sidebar-note">
+        <span class="note-sparkle" aria-hidden="true">✳</span>
+        <p>Good videos.<br>Good people.<br><strong>No noise.</strong></p>
+      </div>
+      <p class="sidebar-foot">A small corner of the internet.</p>
+    </aside>
 
-    <section class="hero">
-    <h2>Sign up today for 5$ a month.</h2>
-    <p>Get access to hundreds of videos handcrafted by the community.<p>
-    </section>
-  </main>
+    <main>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="live-dot"></span> A calmer kind of watching</p>
+          <h1>Make a little<br><em>room to wonder.</em></h1>
+          <p class="welcome-text">Thoughtful videos, made by people who care about what they make. Pick a mood and settle in.</p>
+          <a class="explore-link" href="#library">Find your next favorite <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-hill art-hill-back"></div>
+          <div class="art-hill art-hill-front"></div>
+          <span class="art-star star-one">✳</span>
+          <span class="art-star star-two">✦</span>
+          <span class="art-caption">take your time</span>
+        </div>
+      </section>
 
-  <footer>
-    &copy; 2026 Streamlet Showcase. Hosted on CodeHS.
-  </footer>
+      <section class="library" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">THE GOOD STUFF</p>
+            <h2 id="library-title">A little bit of everything</h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="category-list" role="group" aria-label="Filter videos by category">
+          <button class="category-chip active" type="button" data-category="all">Everything</button>
+          <button class="category-chip" type="button" data-category="creative">Creative life</button>
+          <button class="category-chip" type="button" data-category="outdoors">Outdoors</button>
+          <button class="category-chip" type="button" data-category="food">Food &amp; home</button>
+          <button class="category-chip" type="button" data-category="ideas">Big ideas</button>
+        </div>
+
+        <div class="video-grid" id="video-grid">
+          <article class="video-card" data-category="outdoors" data-title="A slower morning in the mountains" data-creator="Mara's Field Notes" data-description="A quiet walk through the alpine trails, with a few thoughts on finding your own pace." data-duration="12:08" data-following="true">
+            <button class="video-open" type="button" aria-label="Play A slower morning in the mountains">
+              <span class="thumbnail thumbnail-mountain">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">12:08</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-green">M</span>
+                <span class="video-copy"><strong>A slower morning in the mountains</strong><span>Mara's Field Notes <i>·</i> 2 days ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save A slower morning in the mountains for later" aria-pressed="false">＋</button>
+          </article>
+
+          <article class="video-card" data-category="creative" data-title="Make a tiny zine with me" data-creator="Studio Sunday" data-description="Paper scraps, a pen, and an unhurried afternoon. Come make something just for fun." data-duration="08:34" data-following="true">
+            <button class="video-open" type="button" aria-label="Play Make a tiny zine with me">
+              <span class="thumbnail thumbnail-studio">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">08:34</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-peach">S</span>
+                <span class="video-copy"><strong>Make a tiny zine with me</strong><span>Studio Sunday <i>·</i> 5 days ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save Make a tiny zine with me for later" aria-pressed="false">＋</button>
+          </article>
+
+          <article class="video-card" data-category="food" data-title="The perfect bowl of Sunday soup" data-creator="At Home with Jo" data-description="A cozy, flexible soup recipe for whatever is left in the fridge. Best enjoyed with crusty bread." data-duration="16:21" data-following="false">
+            <button class="video-open" type="button" aria-label="Play The perfect bowl of Sunday soup">
+              <span class="thumbnail thumbnail-soup">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">16:21</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-yellow">J</span>
+                <span class="video-copy"><strong>The perfect bowl of Sunday soup</strong><span>At Home with Jo <i>·</i> 1 week ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save The perfect bowl of Sunday soup for later" aria-pressed="false">＋</button>
+          </article>
+
+          <article class="video-card" data-category="ideas" data-title="Why do we keep old things?" data-creator="Small Questions" data-description="An illustrator and a furniture restorer talk about the stories objects carry, and why fixing things feels good." data-duration="21:46" data-following="false">
+            <button class="video-open" type="button" aria-label="Play Why do we keep old things?">
+              <span class="thumbnail thumbnail-ideas">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">21:46</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-blue">Q</span>
+                <span class="video-copy"><strong>Why do we keep old things?</strong><span>Small Questions <i>·</i> 1 week ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save Why do we keep old things? for later" aria-pressed="false">＋</button>
+          </article>
+
+          <article class="video-card" data-category="outdoors" data-title="A weekend without a plan" data-creator="Soft Focus" data-description="Two friends, one little camper, and nowhere in particular to be. A weekend road trip." data-duration="14:02" data-following="false">
+            <button class="video-open" type="button" aria-label="Play A weekend without a plan">
+              <span class="thumbnail thumbnail-road">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">14:02</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-lilac">S</span>
+                <span class="video-copy"><strong>A weekend without a plan</strong><span>Soft Focus <i>·</i> 2 weeks ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save A weekend without a plan for later" aria-pressed="false">＋</button>
+          </article>
+
+          <article class="video-card" data-category="creative" data-title="Learning to draw badly" data-creator="Ari Makes Things" data-description="A reminder that making things badly is still making things. Bring a pencil and lower expectations." data-duration="10:17" data-following="true">
+            <button class="video-open" type="button" aria-label="Play Learning to draw badly">
+              <span class="thumbnail thumbnail-draw">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span class="duration">10:17</span>
+              </span>
+              <span class="video-meta">
+                <span class="creator-avatar avatar-orange">A</span>
+                <span class="video-copy"><strong>Learning to draw badly</strong><span>Ari Makes Things <i>·</i> 3 weeks ago</span></span>
+              </span>
+            </button>
+            <button class="save-button" type="button" aria-label="Save Learning to draw badly for later" aria-pressed="false">＋</button>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No videos found. Try another search or category.</p>
+      </section>
+
+      <footer>
+        <span>Made with care, for people who make things.</span>
+        <span>Streamlet <i>·</i> 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="player-dialog" id="player-dialog" aria-labelledby="player-title">
+    <div class="player-frame">
+      <button class="player-close" id="player-close" type="button" aria-label="Close video player">×</button>
+      <video id="video-player" controls playsinline preload="none" aria-label="Video preview">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+    </div>
+    <div class="player-details">
+      <p class="eyebrow">A STREAMLET PREVIEW</p>
+      <h2 id="player-title"></h2>
+      <p id="player-creator"></p>
+      <p class="player-description" id="player-description"></p>
+      <p class="preview-note">This is a demo preview. Full creator videos will be available here soon.</p>
+    </div>
+  </dialog>
+
   <script>
-    const toggleBtn = document.getElementById('theme-toggle');
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('light-mist');
+    const cards = [...document.querySelectorAll('.video-card')];
+    const searchInput = document.getElementById('video-search');
+    const categoryButtons = [...document.querySelectorAll('.category-chip')];
+    const navButtons = [...document.querySelectorAll('.nav-link')];
+    const resultCount = document.getElementById('result-count');
+    const emptyState = document.getElementById('empty-state');
+    const savedCount = document.getElementById('saved-count');
+    const playerDialog = document.getElementById('player-dialog');
+    const videoPlayer = document.getElementById('video-player');
+    let activeCategory = 'all';
+    let activeView = 'discover';
+
+    function updateVideos() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesSearch = `${card.dataset.title} ${card.dataset.creator}`.toLowerCase().includes(query);
+        const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchesView = activeView === 'discover'
+          || (activeView === 'following' && card.dataset.following === 'true')
+          || (activeView === 'saved' && card.querySelector('.save-button').getAttribute('aria-pressed') === 'true');
+        const isVisible = matchesSearch && matchesCategory && matchesView;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'video' : 'videos'}`;
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    function updateSavedCount() {
+      const count = document.querySelectorAll('.save-button[aria-pressed="true"]').length;
+      savedCount.textContent = count;
+      savedCount.setAttribute('aria-label', `${count} saved ${count === 1 ? 'video' : 'videos'}`);
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        categoryButtons.forEach((chip) => chip.classList.toggle('active', chip === button));
+        activeCategory = button.dataset.category;
+        updateVideos();
+      });
     });
+
+    navButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        navButtons.forEach((link) => link.classList.toggle('active', link === button));
+        activeView = button.dataset.view;
+        updateVideos();
+      });
+    });
+
+    searchInput.addEventListener('input', updateVideos);
+
+    cards.forEach((card) => {
+      card.querySelector('.save-button').addEventListener('click', (event) => {
+        const button = event.currentTarget;
+        const isSaved = button.getAttribute('aria-pressed') === 'true';
+        button.setAttribute('aria-pressed', String(!isSaved));
+        button.textContent = isSaved ? '＋' : '✓';
+        button.setAttribute('aria-label', `${isSaved ? 'Save' : 'Remove'} ${card.dataset.title} ${isSaved ? 'for later' : 'from watch later'}`);
+        updateSavedCount();
+        updateVideos();
+      });
+
+      card.querySelector('.video-open').addEventListener('click', () => {
+        document.getElementById('player-title').textContent = card.dataset.title;
+        document.getElementById('player-creator').textContent = card.dataset.creator;
+        document.getElementById('player-description').textContent = card.dataset.description;
+        playerDialog.showModal();
+      });
+    });
+
+    function closePlayer() {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+      playerDialog.close();
+    }
+
+    document.getElementById('player-close').addEventListener('click', closePlayer);
+    playerDialog.addEventListener('click', (event) => {
+      if (event.target === playerDialog) closePlayer();
+    });
+    playerDialog.addEventListener('close', () => {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', (event) => {
+      const isLight = document.body.classList.toggle('light-theme');
+      event.currentTarget.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && document.activeElement !== searchInput && !playerDialog.open) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    updateVideos();
   </script>
 </body>
 </html>
