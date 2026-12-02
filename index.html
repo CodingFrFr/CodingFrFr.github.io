@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="index.css">
+  <title>Streamlet Dashboard</title>
+</head>
+<body>
+
+  <header>
+    <h1><a href="#">Streamlet</a></h1>
+    <nav>
+      <button class="toggle" id="theme-toggle">Mist</button>
+      <a href="dashboard.html">My Dashboard</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <section class="hero">
+      <h2>No Ads. Fair Split.<br>Cancel anytime.</h2>
+      <p>A zero-ad video experience built directly for creators.</p>
+    </section>
+
+    <section class="hero">
+    <h2>Sign up today for 5$ a month.</h2>
+    <p>Get access to hundreds of videos handcrafted by the community.<p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Streamlet Showcase. Hosted on CodeHS.
+  </footer>
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mist');
+    });
+  </script>
+</body>
+</html>
