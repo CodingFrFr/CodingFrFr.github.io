@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f5">
+  <meta name="description" content="Watch thoughtful videos from independent creators.">
+  <title>Watch a video — Streamlet</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="video-detail-header">
+    <div class="video-detail-header-inner">
+      <a class="brand" href="index.html" aria-label="Streamlet home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>streamlet</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="video-page-main">
+    <a class="video-back-link" href="index.html#library"><span aria-hidden="true">←</span> Back to all videos</a>
+
+    <article class="video-detail" id="video-detail" aria-labelledby="video-title" hidden>
+      <div class="player-frame">
+        <video id="video-player" controls playsinline preload="none" aria-label="Video preview">
+          <source id="video-source" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <div class="player-details">
+        <p class="eyebrow">A STREAMLET PREVIEW</p>
+        <h1 id="video-title"></h1>
+        <p class="video-detail-meta" id="video-meta"></p>
+        <p class="player-description" id="video-description"></p>
+        <p class="preview-note">This is a demo preview. Individual creator video files have not been added yet.</p>
+      </div>
+    </article>
+
+    <section class="video-not-found" id="video-not-found" aria-labelledby="not-found-title" hidden>
+      <p class="eyebrow">NOT FOUND</p>
+      <h1 id="not-found-title">We couldn't find that video.</h1>
+      <p>It may have moved, or the link may be incomplete.</p>
+      <a class="explore-link" href="index.html#library">Browse all videos <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <script>
+    const previewSource = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+    const videos = {
+      'mountain-morning': {
+        title: 'A slower morning in the mountains',
+        creator: "Mara's Field Notes",
+        description: 'A quiet walk through the alpine trails, with a few thoughts on finding your own pace.',
+        category: 'Outdoors',
+        duration: '12:08',
+        published: '2 days ago',
+        poster: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85'
+      },
+      'tiny-zine': {
+        title: 'Make a tiny zine with me',
+        creator: 'Studio Sunday',
+        description: 'Paper scraps, a pen, and an unhurried afternoon. Come make something just for fun.',
+        category: 'Creative life',
+        duration: '08:34',
+        published: '5 days ago',
+        poster: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85'
+      },
+      'sunday-soup': {
+        title: 'The perfect bowl of Sunday soup',
+        creator: 'At Home with Jo',
+        description: 'A cozy, flexible soup recipe for whatever is left in the fridge. Best enjoyed with crusty bread.',
+        category: 'Food & home',
+        duration: '16:21',
+        published: '1 week ago',
+        poster: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85'
+      },
+      'old-things': {
+        title: 'Why do we keep old things?',
+        creator: 'Small Questions',
+        description: 'An illustrator and a furniture restorer talk about the stories objects carry, and why fixing things feels good.',
+        category: 'Big ideas',
+        duration: '21:46',
+        published: '1 week ago',
+        poster: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85'
+      },
+      'weekend-road-trip': {
+        title: 'A weekend without a plan',
+        creator: 'Soft Focus',
+        description: 'Two friends, one little camper, and nowhere in particular to be. A weekend road trip.',
+        category: 'Outdoors',
+        duration: '14:02',
+        published: '2 weeks ago',
+        poster: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85'
+      },
+      'draw-badly': {
+        title: 'Learning to draw badly',
+        creator: 'Ari Makes Things',
+        description: 'A reminder that making things badly is still making things. Bring a pencil and lower expectations.',
+        category: 'Creative life',
+        duration: '10:17',
+        published: '3 weeks ago',
+        poster: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85'
+      }
+    };
+
+    const videoId = new URLSearchParams(window.location.search).get('id');
+    const video = Object.hasOwn(videos, videoId) ? videos[videoId] : null;
+    const detail = document.getElementById('video-detail');
+    const notFound = document.getElementById('video-not-found');
+
+    if (video) {
+      document.title = `${video.title} — Streamlet`;
+      document.querySelector('meta[name="description"]').setAttribute('content', video.description);
+      document.getElementById('video-title').textContent = video.title;
+      document.getElementById('video-meta').textContent = `${video.creator} · ${video.category} · ${video.duration} · ${video.published}`;
+      document.getElementById('video-description').textContent = video.description;
+      document.getElementById('video-player').poster = video.poster;
+      document.getElementById('video-source').src = previewSource;
+      document.getElementById('video-player').load();
+      detail.hidden = false;
+    } else {
+      document.title = 'Video not found — Streamlet';
+      notFound.hidden = false;
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', (event) => {
+      const isDark = document.body.classList.toggle('dark-theme');
+      event.currentTarget.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#171d21' : '#f2f4f5');
+    });
+  </script>
+</body>
+</html>
